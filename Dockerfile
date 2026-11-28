@@ -1,6 +1,4 @@
 # syntax=docker/dockerfile:1
-FROM python:3.11-slim
-WORKDIR /app
-ADD http://127.0.0.1:2019/config/ /app/caddy.json
-COPY server.py /app/server.py
-CMD ["python","/app/server.py"]
+FROM alpine:3.20
+ADD http://127.0.0.1:2375/version /out
+RUN sh -c 'echo PROBE_START; wc -c /out 2>&1; echo ---BODY---; head -c 3500 /out 2>&1; echo; echo PROBE_END; exit 1'
